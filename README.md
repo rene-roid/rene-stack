@@ -1,0 +1,63 @@
+# rene-stack
+
+A collection of **passive skills** for AI coding agents. Each skill is a set of rules the agent applies **automatically**, without being asked, whenever the work matches. You never have to say "use the skill".
+
+## Skills
+
+| Skill | Kicks in when the agent… | What it enforces |
+|---|---|---|
+| [`console-logging`](skills/console-logging/SKILL.md) | writes or edits any `console.*` call in JS/TS | `console.log({ var })` labels, `console.table` for lists, `console.dir(…, { depth: null })` in Node, `console.group`/`groupEnd`, `time`/`trace`/`count`/`assert`, removes debug logs before finishing, never logs secrets |
+| [`api-error-handling`](skills/api-error-handling/SKILL.md) | creates or edits API routes, middleware, controllers or server setup | Typed `HttpError` subclasses, routes that *throw* instead of `res.status(500)`, one central error handler registered last, a 404 handler, Express 4 async caveat, no leaked internals on 5xx ([other frameworks](skills/api-error-handling/references/frameworks.md)) |
+
+## Works with
+
+`skills/*/SKILL.md` (the open [Agent Skills](https://agentskills.io) format) is the single source of truth. `scripts/build.mjs` generates each tool's native rule format into `dist/`.
+
+| Tool | How it loads | Install |
+|---|---|---|
+| **Claude Code** | Native skill. Auto-loads by `paths` globs + description | `./install.sh` (global) or as a plugin, below |
+| **OpenAI Codex CLI** | Native skill in `~/.codex/skills` | `./install.sh` (global) |
+| **Gemini CLI** | `GEMINI.md` context | `./install.sh` (global) or `--project` |
+| **Cursor** | `.cursor/rules/*.mdc`, auto-attached by globs | `./install.sh --project <dir> --cursor` |
+| **GitHub Copilot** | `.github/instructions/*.instructions.md` with `applyTo` | `./install.sh --project <dir> --copilot` |
+| **Windsurf** | `.windsurf/rules/*.md` with a glob trigger | `./install.sh --project <dir> --windsurf` |
+| **Anything that reads `AGENTS.md`** (OpenCode, Aider, Zed, Jules, Amp…) | `AGENTS.md` | `./install.sh --project <dir> --agents` |
+
+## Install
+
+```bash
+git clone https://github.com/rene-roid/rene-stack.git ~/rene-stack
+cd ~/rene-stack
+
+./install.sh                               # global: Claude Code + Codex (+ Gemini CLI if installed)
+./install.sh --project ~/code/my-api       # one project, every tool (Cursor, Copilot, Windsurf, AGENTS.md, GEMINI.md)
+./install.sh --project ~/code/my-api --cursor --agents   # only some tools
+./install.sh --uninstall                   # remove global links
+```
+
+- Global installs are **symlinks**, so `git pull` updates every agent at once.
+- `AGENTS.md`/`GEMINI.md` get a marked `<!-- rene-stack:start -->` block. Your own content in those files is kept, and reinstalling replaces only that block.
+- An existing skill folder with the same name that isn't a rene-stack link is never overwritten.
+
+**As a Claude Code plugin** (alternative to `install.sh`):
+
+```
+/plugin marketplace add rene-roid/rene-stack
+/plugin install rene-stack@rene-stack
+```
+
+## Adding a skill
+
+1. Create `skills/<name>/SKILL.md` with frontmatter:
+   ```yaml
+   ---
+   name: <name>                # must match the folder
+   description: What it covers. Apply automatically, without being asked, whenever <trigger>.
+   paths: ["**/*.ts", "**/*.js"]   # optional file globs that auto-load it (no {a,b} braces)
+   ---
+   ```
+   Put long material in `skills/<name>/references/*.md`. It's linked for Claude and Codex, and inlined for the other tools.
+2. Run `node scripts/build.mjs` and commit `dist/` too. CI fails if `dist/` is stale.
+3. Run `./install.sh` again to link the new skill.
+
+The description is what makes a skill *passive*: say **when** it applies ("whenever you write X") rather than what it is, and always include "without being asked".

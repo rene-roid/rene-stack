@@ -1,0 +1,14 @@
+name: check
+on: [push, pull_request]
+jobs:
+  dist-up-to-date:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node scripts/build.mjs
+      - name: dist/ must match skills/
+        run: git diff --exit-code -- dist || (echo "Run 'node scripts/build.mjs' and commit dist/." && exit 1)
+      - run: bash -n install.sh

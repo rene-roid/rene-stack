@@ -1,0 +1,7 @@
+{
+  "name": "rene-stack",
+  "description": "Passive coding skills: correct console logging and API error handling, applied automatically.",
+  "version": "0.1.0",
+  "author": { "name": "rene-roid" },
+  "repository": "https://github.com/rene-roid/rene-stack"
+}

@@ -1,0 +1,11 @@
+{
+  "name": "rene-stack",
+  "owner": { "name": "rene-roid" },
+  "plugins": [
+    {
+      "name": "rene-stack",
+      "source": "./",
+      "description": "Passive coding skills: correct console logging and API error handling, applied automatically."
+    }
+  ]
+}
