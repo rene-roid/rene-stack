@@ -7,6 +7,7 @@ A collection of **passive skills** for AI coding agents. Each skill is a set of 
 | Skill | Kicks in when the agent… | What it enforces |
 |---|---|---|
 | [`console-logging`](skills/console-logging/SKILL.md) | writes or edits any `console.*` call in JS/TS | `console.log({ var })` labels, `console.table` for lists, `console.dir(…, { depth: null })` in Node, `console.group`/`groupEnd`, `time`/`trace`/`count`/`assert`, removes debug logs before finishing, never logs secrets |
+| [`nested-border-radius`](skills/nested-border-radius/SKILL.md) | sets a border radius (CSS, Tailwind, styles, tokens) on something inside another rounded box | Concentric corners: `inner = R − border − padding`, never below half the container's radius, easing back to the element's own radius once the gap reaches `2R`. Applies the reverse to wrappers/focus rings |
 | [`api-error-handling`](skills/api-error-handling/SKILL.md) | creates or edits API routes, middleware, controllers or server setup | Typed `HttpError` subclasses, routes that *throw* instead of `res.status(500)`, one central error handler registered last, a 404 handler, Express 4 async caveat, no leaked internals on 5xx ([other frameworks](skills/api-error-handling/references/frameworks.md)) |
 
 ## Works with
