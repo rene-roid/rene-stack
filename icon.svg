@@ -1,0 +1,39 @@
+<svg width="512" height="512" viewBox="0 0 512 512" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1B1433"/>
+      <stop offset="1" stop-color="#2B2050"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#FFA35C"/>
+      <stop offset="1" stop-color="#FF5F6D"/>
+    </linearGradient>
+    <filter id="shadow" x="-30%" y="-30%" width="160%" height="170%">
+      <feDropShadow dx="0" dy="10" stdDeviation="14" flood-color="#0B0717" flood-opacity="0.45"/>
+    </filter>
+  </defs>
+
+  <!-- App-icon tile -->
+  <rect width="512" height="512" rx="112" fill="url(#bg)"/>
+
+  <!-- Bottom layer -->
+  <g>
+    <rect x="108" y="252" width="296" height="168" rx="44" fill="#453B6B"/>
+    <rect x="108" y="252" width="296" height="42" rx="44" fill="#FFFFFF" fill-opacity="0.06"/>
+  </g>
+
+  <!-- Middle layer -->
+  <g>
+    <rect x="108" y="224" width="296" height="168" rx="44" fill="#64579A"/>
+    <rect x="108" y="224" width="296" height="42" rx="44" fill="#FFFFFF" fill-opacity="0.08"/>
+  </g>
+
+  <!-- Top layer (accent) -->
+  <g filter="url(#shadow)">
+    <rect x="108" y="196" width="296" height="168" rx="44" fill="url(#accent)"/>
+    <rect x="108" y="196" width="296" height="42" rx="44" fill="#FFFFFF" fill-opacity="0.20"/>
+  </g>
+
+  <!-- Auto / spark mark -->
+  <path d="M256 240 L263 271 L294 278 L263 285 L256 316 L249 285 L218 278 L249 271 Z" fill="#FFFFFF"/>
+</svg>
